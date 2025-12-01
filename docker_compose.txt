@@ -1,0 +1,22 @@
+o	index.html
+o	Dockerfile
+o	docker-compose.yml
+
+
+
+FROM nginx
+COPY . /usr/share/nginx/html
+
+
+version: '3'
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+docker compose build
+
+docker compose up -d
+
+Open a browser and visit:
+http://localhost:8080
